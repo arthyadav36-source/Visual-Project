@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive 3D Hand-Tracked Particle System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="hud">
+    <h1>3D Gesture Particles</h1>
+    <div id="status">Initializing camera &amp; hand tracking...</div>
+    <div class="btn-row" id="template-buttons">
+      <button data-template="saturn" class="active">Saturn</button>
+      <button data-template="heart">Heart</button>
+      <button data-template="flower">Flower</button>
+      <button data-template="fireworks">Fireworks</button>
+      <button data-template="galaxy">Galaxy</button>
+    </div>
+    <div class="btn-row">
+      <button id="color-btn">Cycle Colors</button>
+      <button id="toggle-cam-btn">Toggle Camera</button>
+    </div>
+    <div class="tips">
+      <strong>Gestures:</strong> Open hand = expand, Fist = contract, Pinch = next shape &amp; palette, Move hand = tilt/rotate.<br />
+      <strong>Keys:</strong> 1–5 shapes, C colors, Drag mouse to orbit.
+    </div>
+  </div>
+
+  <div id="cam-preview">
+    <video id="video" playsinline autoplay muted></video>
+  </div>
+
+  <!-- Three.js & MediaPipe Hands via CDN -->
+  <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
